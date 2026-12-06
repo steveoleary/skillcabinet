@@ -126,6 +126,7 @@ build() {
     -project "${APP_NAME}.xcodeproj" \
     -scheme "${APP_NAME}" \
     -configuration Release \
+    -destination "generic/platform=macOS" \
     -derivedDataPath "${DERIVED_DATA}" \
     -quiet \
     CODE_SIGNING_ALLOWED=NO \
@@ -150,6 +151,7 @@ test_app() {
     -project "${APP_NAME}.xcodeproj" \
     -scheme "${APP_NAME}" \
     -configuration Debug \
+    -destination "platform=macOS" \
     -derivedDataPath "${DERIVED_DATA}" \
     CODE_SIGNING_ALLOWED=NO \
     test || { forget_build_copies; return 1; }
