@@ -1,0 +1,68 @@
+name: SkillCabinet
+options:
+  bundleIdPrefix: com.stevenoleary
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: YES
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+
+targets:
+  # Running the skills CLI and reading what it prints. No UI. Unit-tested.
+  SkillCabinetKit:
+    type: framework
+    platform: macOS
+    sources:
+      - Sources/SkillCabinetKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.stevenoleary.SkillCabinetKit
+        SKIP_INSTALL: YES
+        DEFINES_MODULE: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "@executable_path/../Frameworks"
+          - "@loader_path/Frameworks"
+
+  # The SwiftUI app. Not sandboxed: it runs npx and reads ~/.agents.
+  SkillCabinet:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/SkillCabinet
+    dependencies:
+      - target: SkillCabinetKit
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.stevenoleary.SkillCabinet
+        PRODUCT_NAME: SkillCabinet
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_HARDENED_RUNTIME: YES
+        INFOPLIST_KEY_CFBundleDisplayName: SkillCabinet
+        INFOPLIST_KEY_NSPrincipalClass: NSApplication
+        INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.developer-tools"
+        LD_RUNPATH_SEARCH_PATHS:
+          - "@executable_path/../Frameworks"
+    scheme:
+      testTargets:
+        - SkillCabinetTests
+
+  SkillCabinetTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/SkillCabinetTests
+    dependencies:
+      - target: SkillCabinetKit
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.stevenoleary.SkillCabinetTests

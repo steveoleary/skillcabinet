@@ -1,0 +1,18 @@
+Checking for skill updates…
+
+Fetching 6 sources…
+Checking skills from source: steveoleary/anno
+Checking skills from source: steveoleary/skills
+  28 new skills available from steveoleary/skills: adversarial-review, breeze-tts-lab, cheap-ideas, choosing-an-explainer, codex-computer-use, and 23 more
+    Tip: To install new skills, run npx skills update -g --discover
+Checking skills from source: vercel-labs/skills
+Checking skills from source: herdrdev/herdr-core
+Checking skills from source: citypaul/.dotfiles
+  50 new skills available from citypaul/.dotfiles: acceptance-review, api-design, bff-design, bff-entry-points, characterisation-tests, and 45 more
+    Tip: To install new skills, run npx skills update -g --discover
+Checking skills from source: steveoleary/session-browser
+  1 new skill available from steveoleary/session-browser: textual-api
+    Tip: To install new skills, run npx skills update -g --discover
+✓ All global skills are up to date
+
+
