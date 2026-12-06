@@ -30,14 +30,27 @@ and updates. Those default to agent-loadout's `skill-preferences capture`/`resto
 `~/Projects/agent-loadout` exists, the same pair topgrade runs, because an update overwrites each
 skill's `agents/openai.yaml`.
 
-## Build and run
+## Install
 
-Needs Xcode, [XcodeGen](https://github.com/yonaskolb/XcodeGen) and Node 22.20+.
+Needs Xcode and Node 22.20+ (for the CLI itself). XcodeGen is installed with Homebrew if it's
+missing.
 
 ```bash
-./install.sh          # build, install to /Applications and launch
+curl -fsSL https://raw.githubusercontent.com/steveoleary/skillcabinet/main/install.sh | bash
+```
+
+That clones the repo to `~/.local/src/skillcabinet` (or pulls it if it's there; set
+`SKILLCABINET_DIR` to put it elsewhere), builds it, and installs `SkillCabinet.app` to
+`~/Applications`. Run it again to update.
+
+From a checkout:
+
+```bash
+./install.sh          # build, install to ~/Applications and launch
+./install.sh update   # git pull, then install
 ./install.sh test     # unit tests (parsers, commands, the process runner)
 ./install.sh build    # Release build only
+INSTALL_DIR=/Applications ./install.sh   # install for every user instead
 ```
 
 `open -a SkillCabinet --args -openSection discover -openSearch swiftui` opens straight onto a

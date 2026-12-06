@@ -14,8 +14,8 @@ final class CommandTests: XCTestCase {
 
     func testAddNamesEverySkillAndAgentAndNeverPrompts() {
         XCTAssertEqual(
-            SkillsCommand.add(source: "steveoleary/skills", skills: ["tldr", "yolo"], agents: ["claude-code", "codex"], scope: .global),
-            ["add", "steveoleary/skills", "-g", "--skill", "tldr", "--skill", "yolo",
+            SkillsCommand.add(source: "example-owner/skills", skills: ["tldr", "yolo"], agents: ["claude-code", "codex"], scope: .global),
+            ["add", "example-owner/skills", "-g", "--skill", "tldr", "--skill", "yolo",
              "--agent", "claude-code", "--agent", "codex", "-y"])
         XCTAssertEqual(
             SkillsCommand.add(source: "a/b", skills: ["x"], agents: [], scope: project, copy: true),

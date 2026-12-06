@@ -58,7 +58,7 @@ final class ParserTests: XCTestCase {
         XCTAssertTrue(report.updates.isEmpty)
         XCTAssertTrue(report.allUpToDate)
         XCTAssertEqual(report.newSkills["citypaul/.dotfiles"], 50)
-        XCTAssertEqual(report.newSkills["steveoleary/session-browser"], 1)
+        XCTAssertEqual(report.newSkills["example-owner/session-browser"], 1)
     }
 
     func testCheckFindsUpdatesAndLocalChanges() {
@@ -82,8 +82,8 @@ final class ParserTests: XCTestCase {
         let json = """
         [
           {"name": "anno", "path": "/Users/me/.agents/skills/anno", "scope": "global",
-           "agents": ["Claude Code", "Codex"], "source": "steveoleary/anno",
-           "sourceUrl": "https://github.com/steveoleary/anno.git", "sourceType": "github",
+           "agents": ["Claude Code", "Codex"], "source": "example-owner/anno",
+           "sourceUrl": "https://github.com/example-owner/anno.git", "sourceType": "github",
            "renamedFrom": null, "status": "tracked"},
           {"name": "gone", "path": null, "scope": "project", "agents": [], "source": "a/b",
            "sourceUrl": null, "sourceType": "github", "renamedFrom": null, "status": "missing"}
@@ -98,16 +98,16 @@ final class ParserTests: XCTestCase {
     }
 
     func testWebURLPointsAtTheSkillFolder() {
-        var skill = InstalledSkill(name: "tldr", path: nil, scope: "global", agents: [], source: "steveoleary/skills",
+        var skill = InstalledSkill(name: "tldr", path: nil, scope: "global", agents: [], source: "example-owner/skills",
                                    sourceType: "github")
         skill.lock = LockEntry(skillPath: "skills/tldr/SKILL.md")
-        XCTAssertEqual(skill.webURL?.absoluteString, "https://github.com/steveoleary/skills/tree/HEAD/skills/tldr")
+        XCTAssertEqual(skill.webURL?.absoluteString, "https://github.com/example-owner/skills/tree/HEAD/skills/tldr")
     }
 
     func testLockFileReadsEntriesAndDates() throws {
         let json = """
-        {"version": 3, "skills": {"anno": {"source": "steveoleary/anno", "sourceType": "github",
-          "sourceUrl": "https://github.com/steveoleary/anno.git", "commit": "6bc3346f",
+        {"version": 3, "skills": {"anno": {"source": "example-owner/anno", "sourceType": "github",
+          "sourceUrl": "https://github.com/example-owner/anno.git", "commit": "6bc3346f",
           "skillPath": "skills/anno/SKILL.md", "skillFolderHash": "7d3b",
           "installedAt": "2026-11-13T20:04:51.115Z", "updatedAt": "2026-12-05T19:28:00Z"}},
          "dismissed": {}}
